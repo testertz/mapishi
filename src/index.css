@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 33 47% 96%;
+    --foreground: 20 43% 12%;
+    --card: 38 50% 99%;
+    --card-foreground: 20 43% 12%;
+    --popover: 38 50% 99%;
+    --popover-foreground: 20 43% 12%;
+    --primary: 16 87% 41%;
+    --primary-foreground: 38 60% 98%;
+    --secondary: 34 38% 90%;
+    --secondary-foreground: 25 28% 20%;
+    --muted: 32 30% 91%;
+    --muted-foreground: 28 16% 42%;
+    --accent: 84 20% 38%;
+    --accent-foreground: 38 60% 97%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 25% 85%;
+    --input: 30 25% 85%;
+    --ring: 16 87% 41%;
+    --radius: 0.75rem;
+    --sidebar-background: 33 47% 96%;
+    --sidebar-foreground: 20 43% 12%;
+    --sidebar-primary: 16 87% 41%;
+    --sidebar-primary-foreground: 38 60% 98%;
+    --sidebar-accent: 32 30% 91%;
+    --sidebar-accent-foreground: 20 43% 12%;
+    --sidebar-border: 30 25% 85%;
+    --sidebar-ring: 16 87% 41%;
+  }
+
+  .dark {
+    --background: 20 30% 8%;
+    --foreground: 35 30% 88%;
+    --card: 20 30% 11%;
+    --card-foreground: 35 30% 88%;
+    --popover: 20 30% 11%;
+    --popover-foreground: 35 30% 88%;
+    --primary: 16 75% 48%;
+    --primary-foreground: 38 60% 98%;
+    --secondary: 20 20% 18%;
+    --secondary-foreground: 35 25% 85%;
+    --muted: 20 20% 18%;
+    --muted-foreground: 35 15% 60%;
+    --accent: 84 20% 35%;
+    --accent-foreground: 38 60% 95%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 20% 22%;
+    --input: 20 20% 22%;
+    --ring: 16 75% 48%;
+    --sidebar-background: 20 30% 8%;
+    --sidebar-foreground: 35 30% 88%;
+    --sidebar-primary: 16 75% 48%;
+    --sidebar-primary-foreground: 38 60% 98%;
+    --sidebar-accent: 20 20% 18%;
+    --sidebar-accent-foreground: 35 30% 88%;
+    --sidebar-border: 20 20% 22%;
+    --sidebar-ring: 16 75% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', 'Nunito', system-ui, sans-serif;
+  }
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer utilities {
+  /* Kanga/Kitenge pattern divider */
+  .african-pattern {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 8px,
+      rgba(193, 68, 14, 0.08) 8px,
+      rgba(193, 68, 14, 0.08) 12px,
+      transparent 12px,
+      transparent 16px,
+      rgba(212, 160, 23, 0.08) 16px,
+      rgba(212, 160, 23, 0.08) 20px
+    );
+  }
+
+  .maasai-divider {
+    background: linear-gradient(
+      90deg,
+      #C1440E 0%,
+      #C1440E 16%,
+      #D4A017 16%,
+      #D4A017 33%,
+      #2C1A0E 33%,
+      #2C1A0E 50%,
+      #C1440E 50%,
+      #C1440E 66%,
+      #D4A017 66%,
+      #D4A017 83%,
+      #4A7C59 83%,
+      #4A7C59 100%
+    );
+  }
+
+  .warm-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(193, 68, 14, 0.05) 0%,
+      rgba(212, 160, 23, 0.15) 50%,
+      rgba(193, 68, 14, 0.05) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* cooking-mode big tap targets scroll lock */
+.cook-mode-body {
+  overscroll-behavior: none;
+}
