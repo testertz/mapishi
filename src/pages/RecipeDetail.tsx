@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RECIPES } from '@/data/recipes'
+import { RecipeImage } from '@/components/RecipeImage'
 
 import { formatIngredient, formatTime } from '@/lib/recipe-utils'
 import { useFavorites } from '@/hooks/useFavorites'
@@ -74,11 +75,7 @@ export default function RecipeDetail() {
     <div className="animate-fade-in">
       {/* Photo hero */}
       <div className="relative h-[420px] overflow-hidden sm:h-[480px]">
-        <div className={cn('absolute inset-0 bg-gradient-to-br', recipe.imageColor)}>
-          <div className="flex h-full items-center justify-center">
-            <span className="text-[140px] drop-shadow-2xl sm:text-[200px]">{recipe.emoji}</span>
-          </div>
-        </div>
+        <RecipeImage recipe={recipe} className="absolute inset-0 h-full w-full" emojiClassName="text-[140px] sm:text-[200px] drop-shadow-2xl" />
         <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/20 to-transparent" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">

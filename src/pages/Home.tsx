@@ -9,6 +9,7 @@ import { CATEGORIES, CATEGORY_META, REGION_SW } from '@/types/recipe'
 import { pantryIndex } from '@/lib/recipe-utils'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { AfricanDivider, AfricanPatternOverlay, KangaBorder } from '@/components/AfricanPatterns'
+import { RecipeImage } from '@/components/RecipeImage'
 
 export default function Home() {
   const [q, setQ] = useState('')
@@ -106,9 +107,12 @@ export default function Home() {
           <div className="relative hidden lg:block">
             <Link to={`/recipe/${recipeOfDay.id}`} className="group block">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl ring-4 ring-white/20">
-                <div className={`flex aspect-[4/5] items-center justify-center bg-gradient-to-br ${recipeOfDay.imageColor}`}>
-                  <span className="text-[120px] drop-shadow-lg transition-transform group-hover:scale-110">{recipeOfDay.emoji}</span>
-                </div>
+                <RecipeImage
+                  recipe={recipeOfDay}
+                  className="aspect-[4/5] w-full"
+                  imgClassName="transition-transform duration-500 group-hover:scale-[1.06]"
+                  emojiClassName="text-[120px] transition-transform group-hover:scale-110"
+                />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deepBrown/90 to-transparent p-6">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-ochre/90 px-3 py-1 text-xs font-bold text-espresso">
                     <Flame className="h-3 w-3" /> {t('home.recipeOfDay')}
@@ -183,9 +187,11 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-card shadow-warm-lg">
           <div className="grid lg:grid-cols-2">
-            <div className={`flex items-center justify-center bg-gradient-to-br ${recipeOfDay.imageColor} p-12`}>
-              <span className="text-[100px] drop-shadow-lg sm:text-[140px]">{recipeOfDay.emoji}</span>
-            </div>
+            <RecipeImage
+              recipe={recipeOfDay}
+              className="min-h-72 flex-1"
+              emojiClassName="text-[100px] sm:text-[140px]"
+            />
             <div className="p-8 sm:p-12">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-terracotta/10 px-3 py-1 text-xs font-bold text-terracotta">
                 <Flame className="h-3 w-3" /> {t('home.recipeOfDay')}
